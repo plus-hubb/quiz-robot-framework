@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.12.4 on win32)" generated="2026-02-09T16:06:50.298308" rpa="false" schemaversion="5">
+<suite id="s1" name="preTest" source="C:\Users\xasda\Downloads\testQuiz_2023-main\testQuiz_2023-main\preTest.robot">
+<kw name="Open And Login" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-09T16:06:50.659224" level="INFO">Opening browser 'chrome' to base url 'https://chiangmuan.igovapp.com/service/explore'.</msg>
+<arg>https://chiangmuan.igovapp.com/service/explore</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-09T16:06:50.659224" elapsed="2.809394"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-09T16:06:53.469618" elapsed="0.038610"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>1s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-02-09T16:06:53.508228" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>&gt;&gt;&gt; Please click "Login with LINE" and complete login &lt;&lt;&lt;</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-09T16:06:53.508228" elapsed="0.001016"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//span[text()='ฐานข้อมูลสุขภาพ']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-09T16:06:53.509244" elapsed="21.228330"/>
+</kw>
+<status status="PASS" start="2026-02-09T16:06:50.659224" elapsed="24.078350"/>
+</kw>
+<test id="s1-t1" name="Login With LINE Successfully" line="23">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-02-09T16:07:16.754291" level="INFO">Current page contains text 'ฐานข้อมูลสุขภาพ'.</msg>
+<arg>ฐานข้อมูลสุขภาพ</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-02-09T16:07:14.738585" elapsed="2.015706"/>
+</kw>
+<doc>Verify user can login with LINE</doc>
+<status status="PASS" start="2026-02-09T16:07:14.737574" elapsed="2.017230"/>
+</test>
+<test id="s1-t2" name="View Health History After Login" line="27">
+<kw name="Go To Health History">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//a[contains(@href,'/health')]</arg>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-09T16:07:16.756816" elapsed="2.020615"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-09T16:07:18.777431" level="INFO">Clicking element '//a[contains(@href,'/health')]'.</msg>
+<arg>//a[contains(@href,'/health')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-09T16:07:18.777431" elapsed="2.268872"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//a[contains(@href,'/health/list')]</arg>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-09T16:07:21.046303" elapsed="2.018832"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>ประวัติการตรวจสุขภาพ</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-09T16:07:23.065135" elapsed="1.011967"/>
+</kw>
+<status status="PASS" start="2026-02-09T16:07:16.756816" elapsed="7.320286"/>
+</kw>
+<doc>Verify user can view health history</doc>
+<status status="PASS" start="2026-02-09T16:07:16.755815" elapsed="7.321287"/>
+</test>
+<doc>Login with LINE (Manual) and View Health History</doc>
+<status status="PASS" start="2026-02-09T16:06:50.298308" elapsed="33.778794"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="preTest" id="s1" pass="2" fail="0" skip="0">preTest</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
